@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.28
+
+### `unlock` looks before it removes the lock
+
+- **What Changed:** `unlock` runs `kiro-unlock` (kiro-system-files) when it is there: it refuses while an update is still running. Without that command it
+  works as before.
+- **Files Modified:** `etc/skel/.bashrc-latest`
+
 ## 2026.06.26
 
 ### What Changed

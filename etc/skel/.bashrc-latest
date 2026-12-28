@@ -92,9 +92,14 @@ alias give-me-qwerty-us="sudo localectl set-x11-keymap us"
 alias setlocale="sudo localectl set-locale LANG=en_US.UTF-8"
 alias setlocales="sudo localectl set-x11-keymap be && sudo localectl set-locale LANG=en_US.UTF-8"
 
-#pacman unlock
-alias unlock="sudo rm /var/lib/pacman/db.lck"
-alias rmpacmanlock="sudo rm /var/lib/pacman/db.lck"
+#pacman unlock - kiro-unlock refuses while an update is running
+if command -v kiro-unlock >/dev/null 2>&1; then
+    alias unlock="kiro-unlock"
+    alias rmpacmanlock="kiro-unlock"
+else
+    alias unlock="sudo rm /var/lib/pacman/db.lck"
+    alias rmpacmanlock="sudo rm /var/lib/pacman/db.lck"
+fi
 
 #which graphical card is working
 alias whichvga="/usr/local/bin/kiro-which-vga"
