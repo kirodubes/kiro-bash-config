@@ -8,9 +8,22 @@ Bash shell configuration for the Kiro Arch Linux distro.
 
 ## What it ships
 
-- `/etc/skel/.bashrc-latest` — the Kiro bash configuration (exports, prompt, aliases,
-  history settings). On install it is copied to `/etc/skel/.bashrc` so every new user
+- `/usr/share/kiro/bash/kiro-config.bash` — the Kiro bash configuration (exports, prompt,
+  aliases, history settings). Every package update refreshes it.
+- `/etc/skel/.bashrc-latest` — a small `.bashrc` that loads the file above and then your own
+  `~/.bashrc-personal`. On install it is copied to `/etc/skel/.bashrc` so every new user
   inherits it.
+
+## Existing accounts: copy the new file once
+
+A `~/.bashrc` from before 2026.12.28 holds the whole configuration and does not follow
+updates. Move your own lines to `~/.bashrc-personal`, then:
+
+```bash
+cp ~/.bashrc ~/.bashrc-old && cp /etc/skel/.bashrc ~/.bashrc
+```
+
+From then on, new aliases and fixes arrive with every update.
 
 ## Install
 
